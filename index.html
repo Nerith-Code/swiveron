@@ -1,102 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swiveron</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css">
-  </head>
-  <body>
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Swiveron - one hotkey, your whole desktop reconfigures</title>
+   <meta name="description" content="Swiveron is a free, cross-platform tray app that switches your apps, audio devices, monitor layout and lighting with a single hotkey. Windows, Linux and macOS.">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="icon" href="assets/favicon.png" type="image/png">
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
 
-    <nav>
-      <div class="brand"><span class="dot"></span> Swiveron</div>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#hotkeys">Hotkeys</a>
-      </div>
-      <a class="nav-cta" href="/swiveron/downloads">Download</a>
-    </nav>
+<nav>
+   <a class="brand" href="./"><span class="dot"></span> Swiveron</a>
+   <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="downloads">Downloads</a>
+   </div>
+   <a class="nav-cta" href="downloads">Download</a>
+</nav>
 
-    <div class="wrap">
-      <section class="hero" style="border:none;">
-        <div class="eyebrow">TRAY APP · WINDOWS</div>
-        <h1>One hotkey.<br>Your whole <span class="accent">desktop</span> reconfigures.</h1>
-        <p class="sub">Swiveron swaps your apps, audio devices, monitor layout, and lighting all at once - moving between different setups takes one keypress instead of ten.</p>
-        <div class="hero-ctas">
-          <a class="btn-primary" href="/swiveron/downloads#download">Download for Windows</a>
-          <a class="btn-secondary" href="#features">See what it does</a>
-        </div>
-        <div class="req-note">Free · No account needed · No telemetry · Runs locally</div>
-      </section>
-    </div>
+<main>
+   <div class="wrap">
+      <header class="hero">
+         <div class="eyebrow">TRAY APP · WINDOWS · LINUX · MACOS</div>
+         <h1>One hotkey.<br>Your whole <span class="accent">desktop</span> reconfigures.</h1>
+         <p class="sub">Swiveron opens and closes your apps, switches audio devices, rearranges your monitors and recolours your lighting all at once. Moving between setups takes one keybind instead of ten clicks.</p>
+         <div class="hero-ctas">
+            <a class="btn-primary" href="downloads">Download Swiveron</a>
+            <a class="btn-secondary" href="#features">See what it does</a>
+         </div>
+         <div class="req-note"><b>Free</b> · <b>Cross-platform</b> · No account · No telemetry · Runs locally</div>
 
-    <section id="features">
+         <div class="demo" aria-label="Interactive demo">
+            <div class="demo-toolbar">
+               <div class="demo-title">▸ try it: click a profile (or press Ctrl+Alt+1/2/3)</div>
+               <div class="chips">
+                  <button class="chip active" data-profile="work"><kbd>1</kbd> Work</button>
+                  <button class="chip" data-profile="recording"><kbd>2</kbd> Recording</button>
+                  <button class="chip" data-profile="focus"><kbd>3</kbd> Focus</button>
+               </div>
+            </div>
+            <div class="demo-body">
+               <div class="demo-apps">
+                  <div class="demo-label">Apps</div>
+                  <div class="app-list" id="demoApps"></div>
+               </div>
+               <div class="demo-side">
+                  <div class="side-block">
+                     <div class="demo-label">Audio output</div>
+                     <div class="side-value" id="dAudioOut"></div>
+                  </div>
+                  <div class="side-block">
+                     <div class="demo-label">Audio input</div>
+                     <div class="side-value" id="dAudioIn"></div>
+                  </div>
+                  <div class="side-block">
+                     <div class="demo-label">Monitors</div>
+                     <div class="side-value" id="dMonitor"></div>
+                  </div>
+                  <div class="side-block">
+                     <div class="demo-label">Lighting</div>
+                     <div class="side-value" id="dRgb"></div>
+                     <div class="rgb-strip" id="dStrip"></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </header>
+   </div>
+
+   <section id="features" class="alt">
       <div class="wrap">
-        <div class="kicker">WHAT IT SWITCHES</div>
-        <h2>Every profile can control</h2>
-        <p class="section-sub">Set up as many profiles as you want. Each one can touch any combination of the below, skip what you don't need.</p>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="dot" style="background:var(--cyan);"></div>
-            <h3>Apps</h3>
-            <p>Launch programs, shortcuts, or URLs and close apps you don't want running all in one switch.</p>
-          </div>
-          <div class="feature-card">
-            <div class="dot" style="background:var(--amber);"></div>
-            <h3>Audio</h3>
-            <p>Switch both your default playback device and your microphone, independently per profile.</p>
-          </div>
-          <div class="feature-card">
-            <div class="dot" style="background:#8B7CF6;"></div>
-            <h3>Monitors</h3>
-            <p>Extend, clone, or drop to a single display automatically when you switch contexts.</p>
-          </div>
-          <div class="feature-card">
-            <div class="dot" style="background:var(--cyan);"></div>
-            <h3>Lighting</h3>
-            <p>Push a color to your OpenRGB-controlled devices (keyboard, GPU, case fans) per profile.</p>
-          </div>
-          <div class="feature-card">
-            <div class="dot" style="background:var(--amber);"></div>
-            <h3>Hotkeys</h3>
-            <p>Every profile gets its own global hotkey, remappable any time, live, no restart needed.</p>
-          </div>
-          <div class="feature-card">
-            <div class="dot" style="background:#8B7CF6;"></div>
-            <h3>Quiet mode</h3>
-            <p>Flag a profile to signal it should stay quiet, without notifications. Useful for recording or focus sessions.</p>
-          </div>
-        </div>
+         <div class="kicker">WHAT IT SWITCHES</div>
+         <h2>Every profile can control</h2>
+         <p class="section-sub">Make as many profiles as you like. Each one can use any combination of the things below and ignores whatever you leave blank.</p>
+         <div class="features">
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+               <h3>Apps</h3>
+               <p>Open the programs you need and close the ones you don't, in one switch.</p>
+            </div>
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+               <h3>URLs</h3>
+               <p>Open the sites and web apps that belong to a setup, right alongside your programs.</p>
+            </div>
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+               <h3>Audio</h3>
+               <p>Choose your output device and your input device separately for each profile.</p>
+            </div>
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+               <h3>Monitors</h3>
+               <p>Change your monitor layout automatically when you change context.</p>
+            </div>
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+               <h3>Lighting</h3>
+               <p>Set the colour of your RGB devices per profile, via <a class="link" href="https://openrgb.org">OpenRGB</a>.</p>
+            </div>
+            <div class="feature">
+               <div class="icon"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+               <h3>Cross-platform</h3>
+               <p>Runs on Windows, Linux and macOS, with the same profiles and the same interface everywhere.</p>
+            </div>
+         </div>
       </div>
-    </section>
+   </section>
 
-    <section id="hotkeys" style="border-bottom:none;">
+   <section id="how">
       <div class="wrap">
-        <div class="kicker">HOW IT WORKS</div>
-        <h2>Set it up once, switch forever</h2>
-        <table>
-          <thead><tr><th>Step</th><th>What happens</th></tr></thead>
-          <tbody>
-            <tr><td>Create a profile</td><td>Name it, pick your apps, devices, and hotkey right from the app's UI</td></tr>
-            <tr><td>Assign a hotkey</td><td>e.g. <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">1</span> or trigger it manually with Apply Now</td></tr>
-            <tr><td>Press it</td><td>Everything switches at once, anywhere in Windows - no need to have the app focused</td></tr>
-          </tbody>
-        </table>
+         <div class="kicker">HOW IT WORKS</div>
+         <h2>Set it up once, switch forever</h2>
+         <p class="section-sub">Everything is configured from the app's own window. No config files, no scripts.</p>
+         <div class="steps">
+            <div class="step">
+               <div class="step-num">01</div>
+               <h3>Create a profile</h3>
+               <p>Name it, then pick the apps, audio devices, monitor layout and lighting you want.</p>
+            </div>
+            <div class="step">
+               <div class="step-num">02</div>
+               <h3>Assign a hotkey</h3>
+               <p>For example <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">1</span>. Or skip it and use <em>Apply Now</em> from the tray menu.</p>
+            </div>
+            <div class="step">
+               <div class="step-num">03</div>
+               <h3>Press it</h3>
+               <p>Everything switches at once, from anywhere on your desktop. The app doesn't need to be focused.</p>
+            </div>
+         </div>
       </div>
-    </section>
+   </section>
 
-    <footer>
-      <div class="wrap footer-inner">
-        <span>© 2026 Swiveron</span>
-        <div class="footer-links">
-          <a href="https://github.com/ItzTidez/swiveron">GitHub</a>
-          <a href="https://github.com/ItzTidez/swiveron/releases">Releases</a>
-        </div>
+   <section class="cta tint">
+      <div class="wrap">
+         <h2>Stop clicking through five settings panels.</h2>
+         <p class="section-sub">Grab Swiveron for Windows, Linux or macOS and set up your first profile in a couple of minutes.</p>
+         <a class="btn-primary" href="downloads">Download Swiveron</a>
       </div>
-    </footer>
+   </section>
+</main>
 
-  </body>
+<footer>
+   <div class="wrap footer-inner">
+      <span>© 2026 Swiveron</span>
+      <div class="footer-links">
+         <a href="https://github.com/ItzTidez/swiveron">GitHub</a>
+         <a href="https://github.com/ItzTidez/swiveron/releases">Releases</a>
+      </div>
+   </div>
+</footer>
+
+<script>
+   const profiles = {
+      work: {
+         apps: [['Discord', 'closed'], ['Steam', 'closed'], ['VS Code', 'opened']],
+         out: 'Speakers', mic: 'Unchanged', monitor: 'Single display',
+         rgb: 'Off', strip: '#2C3B3F'
+      },
+      recording: {
+         apps: [['OBS Studio', 'opened'], ['Minecraft', 'opened']],
+         out: 'Headphones', mic: 'XLR interface', monitor: 'Extended',
+         rgb: 'Cyan', strip: '#22E1D0'
+      },
+      focus: {
+         apps: [['Discord', 'closed'], ['Steam', 'closed'], ['Lo-fi playlist (URL)', 'opened']],
+         out: 'Headphones', mic: 'Unchanged', monitor: 'Unchanged',
+         rgb: 'Soft white', strip: '#B8C2C8'
+      }
+   };
+
+   const $ = id => document.getElementById(id);
+   const chips = document.querySelectorAll('.chip');
+
+   function render(key) {
+      const p = profiles[key];
+      chips.forEach(c => c.classList.toggle('active', c.dataset.profile === key));
+      $('demoApps').innerHTML = '';
+      p.apps.forEach(([label, state], i) => {
+         const row = document.createElement('div');
+         row.className = 'app-row ' + state;
+         row.innerHTML = '<span class="sw"></span><span class="name">' + label + '</span><span class="tag">' + state + '</span>';
+         $('demoApps').appendChild(row);
+         setTimeout(() => row.classList.add('show'), 70 * i);
+      });
+      $('dAudioOut').textContent = p.out;
+      $('dAudioIn').textContent = p.mic;
+      $('dMonitor').textContent = p.monitor;
+      $('dRgb').textContent = p.rgb;
+      $('dStrip').style.background = p.strip;
+   }
+
+   chips.forEach(c => c.addEventListener('click', () => render(c.dataset.profile)));
+
+   // Ctrl+Alt+1/2/3 triggers the demo, just like the real app
+   const keys = { '1': 'work', '2': 'recording', '3': 'focus' };
+   document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.altKey && keys[e.key]) { e.preventDefault(); render(keys[e.key]); }
+   });
+
+   render('work');
+</script>
+</body>
 </html>

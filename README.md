@@ -1,20 +1,14 @@
 # Swiveron
 
-## Summary
+Swiveron is an app made for easier work. If you need to open a lot of apps or or change your monitor layout or change your audio devices, you can do that with just one keybind.
 
-Swiveron is a free app, currently windows only, made to simplify your workflow. It stays in the tray so its always active. It adds profiles which can be activated manually with a button in the UI itself or via keybind.
+### Features
 
-## Features
-
-There are currently only a few features but they are:
- - Opening and closing apps
- - Opening web links
- - Changing the audio input and output device
- - Changing the color of your rgb devices (via external software called OpenRGB)
- - Quiet mode - disables notifications
-
-## Settings
-
-In the settings window you can change the general settings about the app which currently are:
- - Start with windows (enabled by default)
- - Start minimized to tray (disabled by default)
+- App opening
+- App closing
+- Url opening
+- Audio input device changing
+- Audio output device changing
+- Monitor layout changing
+- RGB device color changing (via OpenRGB software)
+- Cross platform support

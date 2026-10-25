@@ -1,49 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Download Swiveron</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="icon" href="../favicon.png" type="image/png">
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../assets/styles.css">
-    </head>
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Download Swiveron</title>
+   <meta name="description" content="Download Swiveron for Windows, Linux or macOS. Free, no account, no telemetry.">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="icon" href="../assets/favicon.png" type="image/png">
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
 
-    <body>
-        <nav>
-            <div class="brand"><span class="dot"></span> Swiveron</div>
-            <div class="nav-links">
-                <a href="../#features">Features</a>
-                <a href="../#hotkeys">Hotkeys</a>
+<nav>
+   <a class="brand" href="../"><span class="dot"></span> Swiveron</a>
+   <div class="nav-links">
+      <a href="../#features">Features</a>
+      <a href="../#how">How it works</a>
+      <a href="../downloads" aria-current="page">Downloads</a>
+   </div>
+   <a class="nav-cta" href="#download">Download</a>
+</nav>
+
+<main>
+   <section class="top">
+      <div class="wrap">
+         <header class="page-head">
+            <div class="eyebrow">DOWNLOADS</div>
+            <h1>Get Swiveron</h1>
+            <p class="sub">Free on Windows, Linux and macOS, with no account and no telemetry. Pick your platform below.</p>
+         </header>
+
+         <div class="os-grid" id="download">
+            <div class="os-card" style="--c:var(--blue)">
+               <h3>Windows</h3>
+               <p>Installer that adds Swiveron to your tray. It can start with Windows if you want.</p>
+               <div class="meta-row">
+                  <span class="meta">Windows 10 / 11</span>
+                  <span class="meta">64-bit</span>
+               </div>
+               <div class="push"><a class="btn-primary" href="https://github.com/ItzTidez/swiveron/releases/latest">Download for Windows</a></div>
             </div>
-            <a class="nav-cta" href="#download">Download</a>
-        </nav>
-
-        <section id="download">
-            <div class="wrap">
-                <h2 style="margin-bottom:32px;">Download Swiveron</h2>
-                <div class="download">
-                <div>
-                    <h3>Latest release</h3>
-                    <div class="req-list">
-                    <span class="req">Windows 10/11 64-bit</span>
-                    <span class="req">Optional: OpenRGB for lighting</span>
-                    </div>
-                </div>
-                <a class="btn-primary" href="https://github.com/ItzTidez/swiveron/releases/latest/download/SwiveronSetup.exe">Download for Windows</a>
-                </div>
+            <div class="os-card" style="--c:var(--cyan)">
+               <h3>Linux</h3>
+               <p>Runs as a tray app on your desktop. Works on X11 and Wayland.</p>
+               <div class="meta-row">
+                  <span class="meta">x86_64</span>
+                  <span class="meta">AppImage</span>
+               </div>
+               <div class="push"><a class="btn-primary" href="https://github.com/ItzTidez/swiveron/releases/latest">Download for Linux</a></div>
             </div>
-        </section>
-    </body>
-
-    <footer>
-      <div class="wrap footer-inner">
-        <span>© 2026 Swiveron</span>
-        <div class="footer-links">
-          <a href="https://github.com/ItzTidez/swiveron">GitHub</a>
-          <a href="https://github.com/ItzTidez/swiveron/releases">Releases</a>
-        </div>
+            <div class="os-card" style="--c:var(--silver)">
+               <h3>macOS</h3>
+               <p>Lives in your menu bar. Drag it to Applications and you're set.</p>
+               <div class="meta-row">
+                  <span class="meta">Apple silicon</span>
+                  <span class="meta">Intel</span>
+               </div>
+               <div class="push"><a class="btn-primary" href="https://github.com/ItzTidez/swiveron/releases/latest">Download for macOS</a></div>
+            </div>
+         </div>
+         <p class="req-note" style="margin:18px 0 0;">Other builds and older versions are on the <a class="link" href="https://github.com/ItzTidez/swiveron/releases">Releases page</a>.</p>
       </div>
-    </footer>
+   </section>
+
+   <section class="alt">
+      <div class="wrap">
+         <div class="kicker">OPTIONAL</div>
+         <h2>For lighting control</h2>
+         <p class="section-sub">Apps, URLs, audio, monitors and hotkeys work out of the box. Lighting needs one extra tool, on any platform.</p>
+         <div class="steps">
+            <div class="step">
+               <div class="step-num">01</div>
+               <h3>Install OpenRGB</h3>
+               <p>Swiveron talks to your RGB devices through <a class="link" href="https://openrgb.org">OpenRGB</a>. Install and open it once so it detects your hardware.</p>
+            </div>
+            <div class="step">
+               <div class="step-num">02</div>
+               <h3>Enable the SDK server</h3>
+               <p>In OpenRGB, open the <em>SDK Server</em> tab and start the server so other apps can connect.</p>
+            </div>
+            <div class="step">
+               <div class="step-num">03</div>
+               <h3>Pick a colour</h3>
+               <p>In Swiveron, choose a lighting colour inside any profile. It's applied whenever the profile is.</p>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section>
+      <div class="wrap">
+         <div class="kicker">FAQ</div>
+         <h2 style="margin-bottom:28px;">Common questions</h2>
+         <div class="faq">
+            <details>
+               <summary>Does it cost anything?</summary>
+               <p>No. Swiveron is free, with no paid tier and no ads.</p>
+            </details>
+            <details>
+               <summary>Does it collect any data?</summary>
+               <p>No. There's no account and no telemetry. Your profiles are stored on your own computer.</p>
+            </details>
+            <details>
+               <summary>My OS warns me about the app. Is that normal?</summary>
+               <p>For small independent apps, yes. Windows SmartScreen may say it "protected your PC": choose <em>More info</em>, then <em>Run anyway</em>. On macOS, right-click the app and choose <em>Open</em> the first time. The source is public on GitHub if you want to check it first.</p>
+            </details>
+            <details>
+               <summary>Are all features the same on every platform?</summary>
+               <p>Profiles, apps, URLs, audio, monitors and lighting all work on Windows, Linux and macOS. How your OS handles global hotkeys and display settings can differ slightly between them.</p>
+            </details>
+            <details>
+               <summary>Do I need OpenRGB?</summary>
+               <p>Only if you want lighting control. Everything else works without it.</p>
+            </details>
+            <details>
+               <summary>Where do I find older versions or report a bug?</summary>
+               <p>All releases are on the <a class="link" href="https://github.com/ItzTidez/swiveron/releases">Releases page</a>, and issues can be opened on <a class="link" href="https://github.com/ItzTidez/swiveron">GitHub</a>.</p>
+            </details>
+         </div>
+      </div>
+   </section>
+</main>
+
+<footer>
+   <div class="wrap footer-inner">
+      <span>© 2026 Swiveron</span>
+      <div class="footer-links">
+         <a href="https://github.com/ItzTidez/swiveron">GitHub</a>
+         <a href="https://github.com/ItzTidez/swiveron/releases">Releases</a>
+      </div>
+   </div>
+</footer>
+
+</body>
 </html>
